@@ -85,8 +85,8 @@ discord:    {status: planned-tier1, default: 其他}  # export / API
 whatsapp:   {status: planned-tier2, default: 其他}  # official export zip
 facebook:   {status: planned-tier2, default: 其他}  # "Download Your Information" archive
 instagram:  {status: planned-tier2, default: 其他}  # same archive route as facebook
-feishu:     {status: registered-only-tier3, default: 其他}
-dingtalk:   {status: registered-only-tier3, default: 其他}
+feishu:     {status: planned-tier2-api, default: 其他}
+dingtalk:   {status: planned-tier2-api, default: 其他}
 slack:      {status: registered-only-tier3, default: 其他}
 imessage:   {status: registered-only-tier3, default: 其他}
 manual:     {status: registered-only-tier3, default: 其他}  # arbitrary TXT/JSON/CSV/Markdown drop-in

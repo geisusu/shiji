@@ -26,7 +26,7 @@
 
 - 三端抽取：抖音 SQLCipher 本地库、QQ NTQQ 本地库、微信导出 CSV，统一为 `(ts, platform, who, category, text)` 行。
 - 扩端路线：借 immortal-skill 的 12+ 平台清单补覆盖——Telegram / Email / X / Discord 为第一档（有真实数据），
-  WhatsApp / Facebook / Instagram 归档为第二档，飞书 / 钉钉 / Slack / iMessage 只登记接口不建提取器；
+  WhatsApp / Facebook / Instagram 归档为第二档，飞书 / 钉钉走官方 API 同列第二档（职业语境来源），Slack / iMessage 只登记接口不建提取器；
   统一格式与后段管线不动，映射未实测不登记，见 `docs/15-multi-platform.md`。schema 的 `plat` 枚举已扩容。
 - 跨平台认人对齐：备注+昵称+账号全字段比对，辅以条数与时间跨度佐证，人工「待答表」兜底，疑似项清零才开蒸。
 - 提纯：粘贴长文过滤、AI 生成文本剔除、系统消息/第三方行剔除、三端消息类型映射到统一分类。
