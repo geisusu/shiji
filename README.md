@@ -82,6 +82,24 @@
 | 本人档案（本纪） | 1 份：Core + Facets + 编年史 + 盲测 |
 | 单人 LLM 调用量级 | 数十次（块数公式见 `docs/07-chunking.md`） |
 
+### 细在哪：不止一年，是本机全量
+
+通用蒸馏（访谈整理、平台导出、官方归档）有三道天花板，本仓逐条越过：
+
+- **时间不止一年**：平台的接口与导出工具通常只给近一年记录（本次实测：某平台网页版导出
+  只给最近约一年，老会话在同一切点齐断）。本仓不走服务器——**直接读本机数据库**：
+  服务器不再保留的、App 界面里翻不到的，只要本机库里还在，就能读出来。
+  三端合并后的实际跨度是数年量级，而不是导出窗口的一年。
+- **粒度到单条消息**：访谈/笔记式蒸馏的粒度是「一篇笔记、一次对话」；
+  本仓的粒度是单条消息——时间戳、回复延迟、分条条数、标点与无标点率，
+  全部由代码逐条实算，不经 LLM 转述，摘要会删掉的声音细节正是这里的主数据。
+- **同一个人跨平台是一个人**：三端身份对齐（506 人）后再蒸，
+  同一个人在不同平台的切面互相对照；单平台、单人自述式的蒸馏没有这一层。
+- **每条结论可回溯**：特征挂逐字原话证据、AI 推断与原话分级存放，
+  不是「AI 觉得你像这样」的一份印象摘要。
+
+一句话：**别人蒸的是你愿意交出去的那部分，本仓蒸的是本机留下的全部。**
+
 ### 保真度，如实标注
 
 盲测口径：留出真实上下文（holdout），让模型以目标人物身份续写，与真实回复并排按四维各 5 分打分（见 `docs/10`）。
@@ -160,7 +178,7 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 ## 目录
 
 - `SKILL.md` — 给 AI 助手（Muse 等）的薄入口：照此可复现全流程
-- `docs/` — 12 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理
+- `docs/` — 13 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理、知识库落点
 - `schema/` — 契约层：统一消息格式（JSON Schema）、微信 CSV 字段契约、三端 `type_mapping.yaml`
 - `src/` — 通用版代码：`pipeline.py`、`build_specs.py`、`incr.py`；`src/acquisition/` 是可选独立的本地打开脚本（默认不执行）
 - `tests/` — 虚构带答案数据集 + smoke test：`python tests/smoke_test.py`
@@ -190,6 +208,11 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 - **评估与模板**：[Mirrai](https://github.com/Ch1rpys/Mirrai)（保真度量：留出原话对打、n-gram 与长度分布距离）、
   [Distilly](https://github.com/titanwings/distilly) / [ex-skill](https://github.com/therealXiaomanChu/ex-skill) /
   [yourself-skill](https://github.com/notdog1998/yourself-skill)（分层 persona 文档模板与 Correction 层）。
+- **产出落点（知识库骨架）**：[distill-myself](https://github.com/hogolic/distill-myself)——
+  PARA +「我自己」单独成轴 + 两份规则文档让 AI 长期维护的第二大脑方案；
+  本仓借它作蒸馏成品的存储与维护骨架（它管往后记，本仓管往回挖），映射与取舍见 `docs/13`。
+  同类框架 [immortal-skill](https://github.com/agenmod/immortal-skill)（多平台导出式蒸馏 + 授权/防蒸馏）
+  只作对照：其平台导出路线的时间与粒度上限，正是本仓本机直读要越过的，见上文「细在哪」。
 - **分析与教训**：[ChatLab](https://github.com/hellodigua/ChatLab)（大体量聊天分析与统一格式）、
   [WeClone](https://github.com/xming521/WeClone) 与 Weport 的方法总结（「摘要存不住声音」这一关键教训：
   语气活在语气词、标点、断句与连发习惯里，恰是摘要会删掉的——本仓「统计先行、证据逐字」正源于此）。
