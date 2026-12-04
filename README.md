@@ -1,4 +1,11 @@
-# chat-persona-distill
+# 《史记》· 蒸馏通鉴
+
+**shiji — 蒸馏通鉴**
+
+> 太史公曰：三端合一，自他皆可成传。
+> 本纪者，己也；列传者，人也；表者，506 人之对齐；书者，管线之制度。
+>
+> —— 署名：司马光（史记本是司马迁的，通鉴本是司马光的；此仓两书合一，署名从通鉴）
 
 从三平台聊天记录蒸馏人物档案的可复现管线：**获取 → 对齐 → 提纯 → 统计 → 分层分块 → LLM 蒸馏 → 合成 → 评估**。
 
@@ -70,8 +77,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/geisusu/chat-persona-distill.git
-cd chat-persona-distill
+git clone https://github.com/geisusu/shiji.git
+cd shiji
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 cp config.example.json config.json   # 填你自己的本地路径（config.json 已被 .gitignore 忽略）

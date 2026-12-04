@@ -1,9 +1,9 @@
 ---
-name: chat-persona-distill
+name: shiji
 description: Distill evidence-based persona profiles from a person's own multi-platform chat logs (Douyin / QQ / WeChat) — acquisition, cross-platform identity alignment, purification, deterministic statistics, stratified chunking, LLM distillation with verbatim evidence, synthesis with hard constraints, and holdout evaluation.
 ---
 
-# chat-persona-distill
+# 《史记》· 蒸馏通鉴 (shiji)
 
 Use this skill when the user wants to build persona profiles from chat logs they legally hold,
 across Douyin, QQ and/or WeChat, at a scale of tens of thousands to millions of messages.
