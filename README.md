@@ -31,6 +31,8 @@
 - 分层分块蒸馏：按 2 小时间隔切 episode，再按 时代（早/中/近）× 场景（情绪冲突/深夜/决策求助/日常）分层抽样，60 条/窗。
 - 三级合成：块提炼 → 组内合并 → 全量合成；输出带「硬约束」（轮条数 p90、单条长度、无标点率），防止生成时「一口气连发长串」这类最常见的失真。
 - 本人蒸馏扩展：Core（跨关系不变的基底）+ Facets（对不同人的行为切面）+ 编年史 + 全类型清点，见 `docs/09-persona-output.md`。
+- 数字人回复：档案 + 运行时（认人 → 装配对应 Facet → 检索共同记忆 → 生成 → 代码级保真自检 → 按真实延迟节奏发送），
+  默认只出草稿、盲测达标才升半自动，承诺/花钱类话题永不代回，见 `docs/14-digital-reply.md`。
 - 评估：蒸馏前留出 holdout，蒸馏后做盲测续写评分与统计距离对照，见 `docs/10-evaluation.md`。
 
 ## 成果展示
@@ -178,7 +180,7 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 ## 目录
 
 - `SKILL.md` — 给 AI 助手（Muse 等）的薄入口：照此可复现全流程
-- `docs/` — 13 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理、知识库落点
+- `docs/` — 14 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理、知识库落点、数字人回复
 - `schema/` — 契约层：统一消息格式（JSON Schema）、微信 CSV 字段契约、三端 `type_mapping.yaml`
 - `src/` — 通用版代码：`pipeline.py`、`build_specs.py`、`incr.py`；`src/acquisition/` 是可选独立的本地打开脚本（默认不执行）
 - `tests/` — 虚构带答案数据集 + smoke test：`python tests/smoke_test.py`
