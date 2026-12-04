@@ -10,7 +10,7 @@
 > 只复制主文件会丢失尚未合并回主库的最新消息（实测中这正是「记录缺了一截」的常见原因）。
 > 复制时三个文件一起拷，处理时也放在同一目录，不要改名、不要删 `-wal`/`-shm`。
 
-## 在本地打开：SQLCipher v3 参数 + 公开的口令构造公式
+## 本地只读打开：SQLCipher v3 参数与口令构造
 
 该库使用 SQLCipher v3 参数。口令构造方式来自公开项目 [chinleez/aweme_db_decrypt](https://github.com/chinleez/aweme_db_decrypt) 的公式：
 

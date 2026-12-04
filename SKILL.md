@@ -5,6 +5,10 @@ description: Distill evidence-based persona profiles from a person's own multi-p
 
 # 《史记》· 蒸馏通鉴 (shiji)
 
+This skill follows the Agent Skills (SKILL.md) format and works with any agent that supports it.
+The pipeline itself is plain Python plus any OpenAI-compatible LLM endpoint (see "Usable models"
+in `README.md`); running the steps manually along `docs/` works just as well.
+
 Use this skill when the user wants to build persona profiles from chat logs they legally hold,
 across Douyin, QQ and/or WeChat, at a scale of tens of thousands to millions of messages.
 
@@ -36,7 +40,8 @@ across Douyin, QQ and/or WeChat, at a scale of tens of thousands to millions of 
 ## Steps
 
 1. **Acquire** per platform — follow `docs/01-acquisition-douyin.md`, `docs/02-acquisition-qq.md`,
-   `docs/03-acquisition-wechat.md`. Verify each database opens read-only and count rows before anything else.
+   `docs/03-acquisition-wechat.md`. After copying (WAL trio included, see the checkpoint below),
+   verify each database opens read-only and count its rows before any parsing or distillation.
    **Checkpoint (WAL trio):** whenever you copy a local database file, copy its `-wal` and `-shm`
    siblings with it, unrenamed, into the same directory — copying the main file alone silently
    loses the newest messages. Confirm all three (or that no `-wal` exists) before opening.
@@ -85,8 +90,9 @@ Exit codes (scripts in this repo):
 | `scripts/redact_check.sh` | 0 hits, push allowed | hits found, push forbidden | patterns file missing |
 | `src/pipeline.py` / `src/incr.py` | run completed | exception (traceback; LLM failure surfaces as `llm failed after retries`) | argparse usage error |
 
-Expected log lines from `src/pipeline.py` (one run, in order) — if a later line appears
-without the earlier ones, treat the run as suspect:
+Expected log lines from `src/pipeline.py` (one run, in order) — the sequence is mandatory:
+if the lines appear out of order, or an earlier required line is missing, stop and diagnose
+before trusting any output:
 
 ```text
 [<name>] extracted rows=<N> third=<T>
@@ -110,6 +116,7 @@ Error / failure table:
 Resource cost (reference run): chunk count per person `max(12, min(48, round(lang/1800)))`,
 4 concurrent LLM calls, roughly one call per chunk plus merge/synthesis calls —
 tens of calls per person at the ≥5,000-message threshold.
-- Never invent evidence: a persona claim without a verbatim quote or a statistics number is deleted.
+- Hard rule: every persona claim must carry a verbatim quote or a statistics number; a claim
+  with neither is deleted, no exceptions.
 - Do not smooth over contradictions between platforms or eras; file them under platform differences.
 - Stop and ask the human when an identity match is ambiguous — a wrong merge poisons every later step.
