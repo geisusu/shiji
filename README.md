@@ -99,6 +99,17 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 - `examples/` — 虚构示例：`specs.example.json`、`persona.example.md`
 - `PRIVACY_AUDIT.md` — 发布前脱敏审计的方法与本仓审计结果
 
+## 参考与致谢
+
+本管线站在几个公开工作的肩膀上，关键出处：
+
+- **抖音本地库口令公式**：[chinleez/aweme_db_decrypt](https://github.com/chinleez/aweme_db_decrypt)——
+  一个给**抖音极速版**写的小工具（2★），其公开源码 `cipher.rs` 给出的 UID 派生公式，
+  实测**跨 App 打开了主 App 的全量本地库**，是整条抖音线的突破口。完整来历见 `docs/01` 开头的「公式的来历」。
+- **蒸馏方法调研**：persona-forge（分块蒸馏+holdout 评估）、Mirrai（保真度量）、Distilly / ex-skill / yourself-skill（分层 persona 文档模板）、
+  ChatLab（大体量聊天分析与统一格式）、WeClone 与 Weport 的方法总结（「摘要存不住声音」这一关键教训）。
+  本仓的分层分块、逐字证据、统计先行、holdout 盲测等设计均受其启发，细节与取舍见 `docs/07`–`docs/10` 与 `REVIEW.md`。
+
 ## License
 
 MIT
