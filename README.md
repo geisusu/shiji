@@ -35,7 +35,12 @@
 
 ## 成果展示
 
-产出长这样（摘自 `examples/persona.example.md`，**全部虚构**，仅示结构）：
+**真实成果（本纪样例）**：数据主人的本人蒸馏全套——`persona_core / facets / stats / timeline / blindtest`——
+经隐私处理（他人全部代号化、健康与身份信息删除、986 个真实标识模式审计 0 命中）后公开展示，
+在 [`examples/showcase/`](examples/showcase/) 里逐份可读，处理方法见其中的 `REDACTION.md`。
+这是全仓最厚的一份产出，也是下面「本纪最厚」一节的实物。
+
+产出结构长这样（摘自 `examples/persona.example.md`，**全部虚构**，仅示结构）：
 
 ```markdown
 ## 说话风格
