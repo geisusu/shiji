@@ -74,3 +74,19 @@ wechat:
     名片: 其他
     位置: 其他
   default: 分享
+
+# --- Expansion platforms (docs/15): registered, NOT yet verified on real data.
+# Per repo rule, no guessed mappings: every type falls through to default until
+# an extractor run on real local data verifies it.
+telegram:   {status: planned-tier1, default: 其他}  # official export JSON
+email:      {status: planned-tier1, default: 其他}  # mbox / Takeout; 纯文字 expected for body text, to verify
+x_twitter:  {status: planned-tier1, default: 其他}  # official archive; public posts graded artifact, not verbatim
+discord:    {status: planned-tier1, default: 其他}  # export / API
+whatsapp:   {status: planned-tier2, default: 其他}  # official export zip
+facebook:   {status: planned-tier2, default: 其他}  # "Download Your Information" archive
+instagram:  {status: planned-tier2, default: 其他}  # same archive route as facebook
+feishu:     {status: registered-only-tier3, default: 其他}
+dingtalk:   {status: registered-only-tier3, default: 其他}
+slack:      {status: registered-only-tier3, default: 其他}
+imessage:   {status: registered-only-tier3, default: 其他}
+manual:     {status: registered-only-tier3, default: 其他}  # arbitrary TXT/JSON/CSV/Markdown drop-in

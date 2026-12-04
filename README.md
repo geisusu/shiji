@@ -25,6 +25,9 @@
 ## 能做什么
 
 - 三端抽取：抖音 SQLCipher 本地库、QQ NTQQ 本地库、微信导出 CSV，统一为 `(ts, platform, who, category, text)` 行。
+- 扩端路线：借 immortal-skill 的 12+ 平台清单补覆盖——Telegram / Email / X / Discord 为第一档（有真实数据），
+  WhatsApp / Facebook / Instagram 归档为第二档，飞书 / 钉钉 / Slack / iMessage 只登记接口不建提取器；
+  统一格式与后段管线不动，映射未实测不登记，见 `docs/15-multi-platform.md`。schema 的 `plat` 枚举已扩容。
 - 跨平台认人对齐：备注+昵称+账号全字段比对，辅以条数与时间跨度佐证，人工「待答表」兜底，疑似项清零才开蒸。
 - 提纯：粘贴长文过滤、AI 生成文本剔除、系统消息/第三方行剔除、三端消息类型映射到统一分类。
 - 统计层（代码实算，不经 LLM）：长度分布、标点、无标点率、语气词、高频词、轮次、回复延迟、深夜占比、发起率。
@@ -180,7 +183,7 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 ## 目录
 
 - `SKILL.md` — 给 AI 助手（Muse 等）的薄入口：照此可复现全流程
-- `docs/` — 14 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理、知识库落点、数字人回复
+- `docs/` — 15 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理、知识库落点、数字人回复、扩端
 - `schema/` — 契约层：统一消息格式（JSON Schema）、微信 CSV 字段契约、三端 `type_mapping.yaml`
 - `src/` — 通用版代码：`pipeline.py`、`build_specs.py`、`incr.py`；`src/acquisition/` 是可选独立的本地打开脚本（默认不执行）
 - `tests/` — 虚构带答案数据集 + smoke test：`python tests/smoke_test.py`
