@@ -174,9 +174,16 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 - **抖音本地库口令公式**：[chinleez/aweme_db_decrypt](https://github.com/chinleez/aweme_db_decrypt)——
   一个给**抖音极速版**写的小工具（2★），其公开源码 `cipher.rs` 给出的 UID 派生公式，
   实测**跨 App 打开了主 App 的全量本地库**，是整条抖音线的突破口。完整来历见 `docs/01` 开头的「公式的来历」。
-- **蒸馏方法调研**：persona-forge（分块蒸馏+holdout 评估）、Mirrai（保真度量）、Distilly / ex-skill / yourself-skill（分层 persona 文档模板）、
-  ChatLab（大体量聊天分析与统一格式）、WeClone 与 Weport 的方法总结（「摘要存不住声音」这一关键教训）。
-  本仓的分层分块、逐字证据、统计先行、holdout 盲测等设计均受其启发，细节与取舍见 `docs/07`–`docs/10` 与 `REVIEW.md`。
+- **蒸馏方法本体（本仓蒸馏法的主要来源）**：[persona-forge（zmairc/dsh-plugin）](https://github.com/zmairc/dsh-plugin)——
+  本仓的蒸馏方式就是在 GitHub 调研后选定它的管线设计作骨架的：**确定性风格统计（代码实算）+ 60 条/块 LLM 逐块提炼 +
+  每条特征挂逐字原话证据 + 跨时段采样防风格漂移 + 留 holdout 做保真评估**。本仓在此之上做了三端适配
+  （时代×场景分层抽样、粘贴长文过滤、AI 文本剔除、硬约束自动生成），方法对照与取舍见 `docs/08` 的「方法来源」。
+- **评估与模板**：[Mirrai](https://github.com/Ch1rpys/Mirrai)（保真度量：留出原话对打、n-gram 与长度分布距离）、
+  [Distilly](https://github.com/titanwings/distilly) / [ex-skill](https://github.com/therealXiaomanChu/ex-skill) /
+  [yourself-skill](https://github.com/notdog1998/yourself-skill)（分层 persona 文档模板与 Correction 层）。
+- **分析与教训**：[ChatLab](https://github.com/hellodigua/ChatLab)（大体量聊天分析与统一格式）、
+  [WeClone](https://github.com/xming521/WeClone) 与 Weport 的方法总结（「摘要存不住声音」这一关键教训：
+  语气活在语气词、标点、断句与连发习惯里，恰是摘要会删掉的——本仓「统计先行、证据逐字」正源于此）。
 
 ## License
 
