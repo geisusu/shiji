@@ -234,6 +234,9 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 
 关键出处：
 
+- **抖音获取层（已独立成仓）**：[douyin-im-open](https://github.com/geisusu/douyin-im-open)——
+  本仓抖音线的拆分：主 App 本地 IM 库的只读打开与全量导出（公式 + SQLCipher v3 + 验库自检），
+  已用本管线同源代码对 1.7 GB 真库复验（576,336 条、跨度 2023-10 → 2026-12）。
 - **抖音本地库口令公式**：[chinleez/aweme_db_decrypt](https://github.com/chinleez/aweme_db_decrypt)——
   一个给**抖音极速版**写的小工具（2★），其公开源码 `cipher.rs` 给出的 UID 派生公式，
   实测**跨 App 打开了主 App 的全量本地库**，是整条抖音线的突破口。完整来历见 `docs/01` 开头的「公式的来历」。
