@@ -35,8 +35,9 @@
 
 ## 成果展示
 
-**真实成果（本纪样例）**：数据主人的本人蒸馏全套——`persona_core / facets / stats / timeline / blindtest`——
-经隐私处理（他人全部代号化、健康与身份信息删除、986 个真实标识模式审计 0 命中）后公开展示，
+**本纪样例（本人蒸馏成果的虚构化公开版）**：数据主人的本人蒸馏全套——`persona_core / facets / stats / timeline / blindtest`——
+经隐私处理（他人全部代号化、健康与身份信息删除、986 个真实标识模式审计 0 命中）后公开展示；
+其中总纲与编年史另经**虚构化处理**（引文改写、时间偏移、事件泛化），只保留结构与风格特征、不对应真实经历细节。
 在 [`examples/showcase/`](examples/showcase/) 里逐份可读，处理方法见其中的 `REDACTION.md`。
 这是全仓最厚的一份产出，也是下面「本纪最厚」一节的实物。
 
@@ -166,6 +167,14 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 - `scripts/redact_check.sh` — 发布前脱敏门禁：模式表从仓外路径读，**grep 0 命中才许 push**
 - `examples/` — 虚构示例：`specs.example.json`、`persona.example.md`
 - `PRIVACY_AUDIT.md` — 发布前脱敏审计的方法与本仓审计结果
+
+## 姊妹项目 · 合璧
+
+- [muse-phone-control](https://github.com/geisusu/muse-phone-control)：让 Muse 接管手机——
+  手与眼，经 adb / Intent / 视觉层操控手机、平板、电脑三端设备。
+- 本仓《史记》· 蒸馏通鉴：把手机里的聊天变成数字生命——脑与记忆，三端记录蒸馏成本纪与列传。
+
+一个负责够得着，一个负责记得住；合起来，是「能操作、能理解、能记住你」的个人 agent 全套。
 
 ## 参考与致谢
 
