@@ -1,0 +1,11 @@
+{
+  "data_dir": "./data",
+  "douyin_db": "./data/douyin_im.db",
+  "douyin_self_uid": "YOUR_DOUYIN_UID",
+  "qq_msg_db": "./data/qq_nt_msg_plain.db",
+  "qq_self_uid": "YOUR_QQ_INTERNAL_UID",
+  "wechat_messages_csv": "./data/wechat/messages.csv",
+  "output_dir": "./personas",
+  "timezone": "Asia/Shanghai",
+  "llm": {"base_url_env": "LLM_BASE_URL", "api_key_env": "LLM_API_KEY", "model_env": "LLM_MODEL"}
+}

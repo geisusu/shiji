@@ -1,0 +1,17 @@
+*.db
+*.db-wal
+*.db-shm
+*.csv
+!examples/*.csv
+personas/
+lang.jsonl
+*.jsonl
+config.json
+specs.json
+.env
+*.key
+*.pem
+__pycache__/
+.venv/
+work/
+raw/
