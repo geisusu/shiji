@@ -3,9 +3,14 @@
 ## 数据在哪
 
 抖音 App 的私信数据在本机（Android）应用数据目录的 IM 数据库中，是一个 SQLCipher 加密的 SQLite 库。
-把库文件（含 `-wal`/`-shm` 若有）复制到电脑上离线处理，全程只读打开。
+这是**你自己设备上的数据库**；下面的做法只是在本地打开自己有权访问的存档，法律与平台条款风险见 `docs/12`。
+把库文件复制到电脑上离线处理，全程只读打开。
 
-## 解密：SQLCipher v3 + 公开公式
+> ⚠️ **WAL 三件套必须一起复制**：数据库文件和同名的 `-wal`、`-shm` 文件是一个整体。
+> 只复制主文件会丢失尚未合并回主库的最新消息（实测中这正是「记录缺了一截」的常见原因）。
+> 复制时三个文件一起拷，处理时也放在同一目录，不要改名、不要删 `-wal`/`-shm`。
+
+## 在本地打开：SQLCipher v3 参数 + 公开的口令构造公式
 
 该库使用 SQLCipher v3 参数。口令构造方式来自公开项目 `chinleez/aweme_db_decrypt` 的公式：
 
@@ -27,8 +32,20 @@ for p in ["PRAGMA cipher_page_size = 4096", "PRAGMA kdf_iter = 64000",
           "PRAGMA cipher_use_hmac = 1", "PRAGMA cipher_hmac_algorithm = HMAC_SHA1",
           "PRAGMA cipher_kdf_algorithm = PBKDF2_HMAC_SHA1"]:
     cur.execute(p)
-cur.execute("SELECT count(*) FROM msg")  # 能返回数字即解密成功
+cur.execute("SELECT count(*) FROM msg")  # 能返回数字即打开成功
 ```
+
+工程约束同 docs/02：口令只由本人 uid 按公开公式在本地构造，仓内不存真实值；
+只读打开（`mode=ro`）、不联网、不批量扫描；参数不匹配就失败，不许循环猜测参数组合。
+
+## 已测版本 → 参数映射
+
+只写实测过的；没测过的不猜。
+
+| 平台/组件 | 已测环境 | 参数组 | 状态 |
+|---|---|---|---|
+| 抖音 IM 本地库 | 2026-12 实测环境（源材料未记录 App 具体版本号，不在此编造） | SQLCipher v3：page_size 4096、kdf_iter 64000、HMAC-SHA1、PBKDF2_HMAC_SHA1，口令按上文公开公式构造 | ✅ 实测可打开 |
+| 其他版本 / 其他参数组 | — | — | 未测；参数对不上时只会打开失败，不要盲猜参数组合 |
 
 ## 表结构要点
 

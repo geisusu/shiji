@@ -1,3 +1,6 @@
-sqlcipher3-binary>=0.5
-pycryptodome>=3.20
-jieba>=0.42
+# Pinned to the versions actually installed and tested in the Dec 2026
+# reference environment (verified with pip show). jieba in particular affects
+# word-frequency statistics — do not float it.
+jieba==0.42.1
+sqlcipher3-binary==0.6.0
+pycryptodome==4.7.0

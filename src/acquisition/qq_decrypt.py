@@ -1,5 +1,35 @@
 #!/usr/bin/env python3
-"""Decrypt Android NTQQ SQLCipher db (nt_msg.db / profile_info.db).
+"""⚠️ LEGAL RISK — READ BEFORE RUNNING.
+
+This is an OPTIONAL, standalone acquisition helper. It is NOT imported by the
+main pipeline and never runs automatically. It opens, on your own computer, a
+local database copied from a device/account you own, so you can read your own
+chat archive. Laws and platform terms differ by jurisdiction: in some places,
+opening even your own app's local database may conflict with platform terms or
+local law. You run it entirely at your own risk; see docs/12-privacy-and-ethics.md.
+
+Tested scope: NTQQ local databases in the environment tested in Dec 2026
+(see the version->parameter table in docs/02-acquisition-qq.md). Untested
+versions may use different parameters and simply fail — do not guess parameters.
+
+Engineering constraints this module is written under (do not weaken them in
+forks):
+  * NO hardcoded keys or credentials: the uid is a command-line argument and
+    every derived value is computed from the user's own input file at runtime.
+  * NO privilege escalation, NO remote/network functionality, NO brute force:
+    the key is derived deterministically from the owner's own uid; the script
+    reads one local input file and writes one local output file, nothing else.
+  * Scope validation: it accepts exactly one input database (+ its -wal/-shm
+    siblings) and refuses anything that is not a regular local file.
+  * Audit logging: it prints every file it reads/writes and the page/frame
+    counts it processed, so a run leaves a visible trail in the terminal log.
+  * It is never imported or invoked by the main pipeline; running it is always
+    a separate, deliberate, manual step by the data owner.
+
+---
+Original docstring:
+
+Decrypt Android NTQQ SQLCipher db (nt_msg.db / profile_info.db).
 
 Recipe (verified against an NTQQ nt_msg.db (page 1)):
   body = file[1024:]  (1024-byte plaintext QQ_NT header)

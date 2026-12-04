@@ -32,6 +32,19 @@ real names/nicknames, account ids, database keys, or API keys are included.
 - Message-type numeric mappings (platform schemas), statistics definitions, chunking
   parameters, and prompt templates.
 
+## Re-audit after the REVIEW P0/P1 + step-5 S1–S8 changes (2026-12-05)
+
+- The gate is now a script: `scripts/redact_check.sh <patterns-file-outside-repo>`.
+  The pattern file is read from an external path and never committed; **push is
+  allowed only when the script reports 0 hits**.
+- Re-run for this change set: pattern list regenerated from the same private
+  sources (2,744 patterns after dropping short pure-digit counts and one generic
+  phrase — a superset of the original 1,488-pattern method), plus secret-shape,
+  email-shape and long-digit scans → **all 0 hits**, script exit 0.
+- Self-reference note: the shape scans exclude `scripts/redact_check.sh` and this
+  file, which contain the scan regexes themselves; the pattern-list scan covers
+  the whole tree without exclusions.
+
 ## Re-audit before you publish your own fork
 
 Regenerate the pattern list from *your* source data (names, ids, emails, your own name),

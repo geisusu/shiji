@@ -1,0 +1,76 @@
+# Per-platform source message-type -> unified category mapping.
+# Extracted from src/pipeline.py (dy_classify / qq_parse_elements / WX_CAT).
+# Unified categories are defined in schema/unified_message.schema.json.
+# Only values verified against real local databases in the Dec 2026 reference
+# run are listed; unknown source types fall through to "其他" (or "分享" on WeChat).
+
+douyin:
+  # source: msg.type (integer), plus content/ext inspection for type 7
+  by_type:
+    7: 纯文字        # text JSON in content.text; see special cases below
+    104: 纯文字
+    5: 表情
+    17: 语音
+    27: 图片
+    91: 图片
+    111: 图片
+    30: 视频
+    8: 分享          # share: video
+    77: 分享
+    83: 分享
+    105: 分享
+    110: 分享
+    114: 分享
+    168: 分享
+    21: 分享         # share: other
+    25: 分享
+    26: 分享
+    58: 分享
+    60: 分享
+    87: 分享
+    90: 分享
+    138: 分享
+    150: 分享
+    502: 分享
+    24: 分享
+    136: 合并转发
+    1: 系统
+    1001: 系统
+    1004: 系统
+    15: 系统
+    73: 通话
+    40001: 撤回
+  special_cases:
+    - "type 7 and ext contains 'aweme_im_chat_ai' -> AI文本 (excluded from language samples)"
+    - "type 7 and content.text == 'Recall Content Hided' -> 撤回"
+  default: 其他
+
+qq_ntqq:
+  # source: element type (field 45002 inside element field 40800 of the message blob)
+  # multi-element messages: priority 语音 > 视频 > 图片 > 文件; all-表情 stays 表情;
+  # anything else with text becomes 纯文字.
+  by_element_type:
+    1: 纯文字
+    7: 纯文字        # reply/quote element carrying text
+    2: 图片
+    3: 文件
+    4: 语音
+    5: 视频
+    6: 表情
+    11: 表情
+  default: 其他
+
+wechat:
+  # source: 类型 column (Chinese label) of the export CSV; contract in
+  # schema/wechat_csv_contract.yaml
+  by_label:
+    文本: 纯文字
+    表情: 表情
+    图片: 图片
+    语音: 语音
+    视频: 视频
+    通话: 通话
+    系统: 系统
+    名片: 其他
+    位置: 其他
+  default: 分享

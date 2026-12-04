@@ -1,0 +1,24 @@
+{
+ "episode_split_after_index": 2,
+ "episode_count": 2,
+ "ai_text_row_index": 4,
+ "ai_text_expected_category": "AI文本",
+ "paste_text_first_index": 5,
+ "paste_row_indices": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "kept_lang_indices": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "chunk_formula_cases": {
+  "lang_100": 12,
+  "lang_36000": 20,
+  "lang_200000": 48
+ }
+}

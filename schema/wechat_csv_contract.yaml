@@ -1,0 +1,56 @@
+# WeChat export CSV field contract.
+# The pipeline depends ONLY on these two files from any export tool; any tool
+# that emits this shape works. Column matching is by header name, not position.
+# Tested source: an export produced from the owner's own locally stored
+# EnMicroMsg database, in the environment tested in Dec 2026 (see docs/03).
+
+conversations_csv:
+  file: conversations.csv
+  encoding: utf-8
+  columns:
+    - name: 会话
+      type: string
+      required: true
+      notes: Display name of the conversation.
+    - name: 会话ID
+      type: string
+      required: true
+      notes: Stable conversation id; used as the join key into messages.csv and into specs.
+    - name: 条数
+      type: integer
+      required: true
+      notes: Message count; used for cross-platform alignment corroboration (name + count match).
+    - name: 首条时间
+      type: string
+      required: false
+    - name: 末条时间
+      type: string
+      required: false
+
+messages_csv:
+  file: messages.csv
+  encoding: utf-8
+  columns:
+    - name: 会话ID
+      type: string
+      required: true
+      notes: Must match conversations.csv 会话ID exactly.
+    - name: 方向
+      type: string
+      required: true
+      enum: [我, 对方]
+      notes: 我 -> who=self; anything else -> who=other.
+    - name: 类型
+      type: string
+      required: true
+      notes: Chinese type label; mapped via schema/type_mapping.yaml (wechat section). Unknown labels map to 分享.
+    - name: 时间
+      type: string
+      required: true
+      format: "%Y-%m-%d %H:%M:%S"
+      timezone: "Interpreted in the configured timezone (config: timezone, default Asia/Shanghai). No offset is stored in the file."
+    - name: 内容
+      type: string
+      required: true
+      nullable: true
+      notes: Message text; only consumed when the mapped category is 纯文字. Empty for media/system rows.

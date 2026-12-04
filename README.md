@@ -9,6 +9,11 @@
 > ⚠️ **隐私警告**：本仓只含方法与脱敏模板代码，**不含任何真实聊天记录、真实人名、账号 ID 或密钥**。
 > 聊天记录是高度敏感的个人数据。只处理你自己合法持有的数据；公开任何蒸馏产物前，先取得对话另一方的同意，并再次做脱敏审计（见 `docs/12-privacy-and-ethics.md` 与 `PRIVACY_AUDIT.md`）。
 
+> ⚠️ **法律与平台条款风险（自担）**：本项目只适用于**处理你本人作为一方当事人的聊天存档**，
+> 做法是**在本地打开自己设备上的数据库**。即便数据是你自己的，这类读取在某些司法辖区可能有法律风险，
+> 也可能违反平台用户协议（ToS），后果由使用者自行承担。本地打开类脚本放在 `src/acquisition/`，
+> 与主管线解耦、**默认不自动执行**，文件头有显著风险标注；详见 `docs/12-privacy-and-ethics.md`。
+
 ## 能做什么
 
 - 三端抽取：抖音 SQLCipher 本地库、QQ NTQQ 本地库、微信导出 CSV，统一为 `(ts, platform, who, category, text)` 行。
@@ -37,7 +42,9 @@
 ## 管线图
 
 ```text
-[抖音 SQLCipher 库] [QQ NTQQ 库] [微信导出 CSV]
+（可选、独立、默认不执行）src/acquisition/ 本地打开脚本 —— 只处理自己设备上的存档，风险自担
+        |
+[抖音本地库] [QQ NTQQ 本地库] [微信导出 CSV]
         \                |                /
          +---- extractors（类型映射/分类）----+
                          |
@@ -73,6 +80,7 @@ export LLM_API_KEY="your-key"         # 任何 OpenAI 兼容接口
 export LLM_BASE_URL="https://your-provider.example/v1"
 export LLM_MODEL="your-model"
 python src/build_specs.py --master contacts_master.csv --out specs.json
+python tests/smoke_test.py            # 先用虚构集验证管线基本逻辑
 python src/pipeline.py --name "Example Person A"
 # 增量补跑（新增一个平台的会话时）：
 python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
@@ -84,7 +92,10 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
 
 - `SKILL.md` — 给 AI 助手（Muse 等）的薄入口：照此可复现全流程
 - `docs/` — 12 篇方法文档：获取三端、对齐、提纯、统计、分块、蒸馏、产出、评估、关系网、隐私伦理
-- `src/` — 通用版代码：`pipeline.py`、`qq_decrypt.py`、`build_specs.py`、`incr.py`
+- `schema/` — 契约层：统一消息格式（JSON Schema）、微信 CSV 字段契约、三端 `type_mapping.yaml`
+- `src/` — 通用版代码：`pipeline.py`、`build_specs.py`、`incr.py`；`src/acquisition/` 是可选独立的本地打开脚本（默认不执行）
+- `tests/` — 虚构带答案数据集 + smoke test：`python tests/smoke_test.py`
+- `scripts/redact_check.sh` — 发布前脱敏门禁：模式表从仓外路径读，**grep 0 命中才许 push**
 - `examples/` — 虚构示例：`specs.example.json`、`persona.example.md`
 - `PRIVACY_AUDIT.md` — 发布前脱敏审计的方法与本仓审计结果
 
