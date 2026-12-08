@@ -256,6 +256,12 @@ python src/incr.py --name "Example Person A" --supp-wechat conv_example_001
   [WeClone](https://github.com/xming521/WeClone) 与 Weport 的方法总结（「摘要存不住声音」这一关键教训：
   语气活在语气词、标点、断句与连发习惯里，恰是摘要会删掉的——本仓「统计先行、证据逐字」正源于此）。
 
+## 同系列项目
+
+- **[douyin-content-lab](https://github.com/geisusu/douyin-content-lab)**——本仓蒸的是**聊天记录与人**（风格蒸馏），
+  它蒸的是**作品内容**：抖音收藏/喜欢的音频一键分析（无 cookie 取原声 + AI 真听与声学测量互证）与口播蒸馏流水线；
+  其 `medical/` 模块把同一套流水线迁到医学场景，做了健康科普短视频的医学评测集与质控（RUBRIC + 双层核对 + badcase 三源归因）。
+
 ## License
 
 MIT
